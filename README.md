@@ -150,14 +150,5 @@ Các biểu mẫu có tệp `.Designer.cs` và `.resx` đi kèm để định ng
 
 `SQL.sql` còn định nghĩa các view phục vụ danh sách, tra cứu và các stored procedure như `sp_GetAllDocGia`, `sp_GetBooksByCategory`, `sp_ThongKeSachMuon`.
 
-## Xử lý lỗi thường gặp
 
-| Hiện tượng | Cách kiểm tra |
-| --- | --- |
-| Thiếu tệp trong `Properties/` hoặc `Resources/` | Bổ sung các tệp được liệt kê ở phần chuẩn bị, rồi kiểm tra lại các tham chiếu trong `.csproj`. |
-| Không tìm thấy .NET Framework 4.5 | Kiểm tra targeting pack và khả năng hỗ trợ framework của Visual Studio đang dùng. |
-| Không kết nối được SQL Server | Kiểm tra tên instance trong cả hai connection string, trạng thái dịch vụ SQL Server, tên database và quyền của tài khoản Windows. |
-| Script SQL lỗi đường dẫn hoặc compatibility level | Điều chỉnh khối tạo database và dùng phiên bản SQL Server phù hợp với script. |
-| Thiếu `CrystalDecisions.*` hoặc không mở được báo cáo | Kiểm tra bộ phát triển/runtime Crystal Reports, phiên bản assembly, kiến trúc ứng dụng và các tệp `.rpt` trong thư mục chạy. |
-| Đăng nhập thất bại | Kiểm tra thông tin trong `tblTaiKhoan`, cờ `isDeleted`, liên kết nhân viên/độc giả và quy tắc mật khẩu của biểu mẫu. |
 
