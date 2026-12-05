@@ -161,6 +161,3 @@ Các biểu mẫu có tệp `.Designer.cs` và `.resx` đi kèm để định ng
 | Thiếu `CrystalDecisions.*` hoặc không mở được báo cáo | Kiểm tra bộ phát triển/runtime Crystal Reports, phiên bản assembly, kiến trúc ứng dụng và các tệp `.rpt` trong thư mục chạy. |
 | Đăng nhập thất bại | Kiểm tra thông tin trong `tblTaiKhoan`, cờ `isDeleted`, liên kết nhân viên/độc giả và quy tắc mật khẩu của biểu mẫu. |
 
-## Đóng góp
-
-Bạn có thể [tạo issue](https://github.com/Monkey1709/HSK/issues) để báo lỗi hoặc đề xuất tính năng. Khi gửi pull request, mô tả thay đổi, môi trường chạy và các bước kiểm tra; nếu sửa cấu trúc dữ liệu, cập nhật script SQL tương ứng.
