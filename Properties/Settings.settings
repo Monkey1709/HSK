@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="QuanLyThuVien.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="QuanLyThuVienConnectionString" Type="(Connection string)" Scope="Application">
+      <Value Profile="(Default)">Data Source=.;Initial Catalog=QuanLyThuVien;Integrated Security=True</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

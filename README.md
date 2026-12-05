@@ -32,9 +32,9 @@
 - SQL Server 2022 và SQL Server Management Studio (SSMS) để chạy script `SQL.sql` với các tùy chọn hiện có.
 - Bộ phát triển Crystal Reports tích hợp với Visual Studio và runtime tương thích với các tham chiếu của dự án. Kiến trúc ứng dụng khi chạy cần khớp với runtime đã cài.
 
-### Các tệp cần bổ sung trước khi build
+### Tài nguyên và thiết lập dự án
 
-`QuanLyThuVien.csproj` đang tham chiếu các tệp chưa có trong repository:
+Các tệp tài nguyên và thiết lập mà `QuanLyThuVien.csproj` tham chiếu đã được bổ sung trong repository:
 
 ```text
 Properties/AssemblyInfo.cs
@@ -46,7 +46,11 @@ Resources/Logo.jpg
 Resources/11431.png
 ```
 
-Cần khôi phục các tệp này từ bản dự án đầy đủ, hoặc tái tạo chúng trong Visual Studio với các tài nguyên và thiết lập mà mã nguồn đang sử dụng. Bản clone hiện tại cần hoàn thiện phần này trước khi có thể build đầy đủ.
+`Properties/Resources.resx` và lớp `Resources.Designer.cs` cung cấp hai tài nguyên ảnh `Logo`, `_11431`. `Settings.settings` cùng `Settings.Designer.cs` cung cấp thuộc tính kết nối `Settings.Default.QuanLyThuVienConnectionString` cho DataSet; giá trị cấu hình khi chạy được đọc từ `App.config`.
+
+Giá trị dự phòng trong `Settings.settings` dùng SQL Server cục bộ (`Data Source=.`). Cấu hình server/instance thực tế của môi trường sử dụng trong `App.config` theo hướng dẫn bên dưới.
+
+Hai ảnh trong `Resources/` được khôi phục từ `imageList1.ImageStream` đã có trong `FormLogin.resx`: `Logo.jpg` từ ảnh số 0 và `11431.png` từ ảnh số 2. Đây là các bản ảnh 200 × 200 đã được nhúng trong giao diện đăng nhập.
 
 Dự án cũng có tham chiếu `AxShockwaveFlashObjects`. Nếu Visual Studio báo thiếu thư viện này, cần đối chiếu với môi trường gốc; chỉ loại bỏ tham chiếu sau khi xác nhận mã nguồn và các biểu mẫu không sử dụng nó.
 
@@ -59,7 +63,7 @@ git clone https://github.com/Monkey1709/HSK.git
 cd HSK
 ```
 
-Mở `QuanLyThuVien.sln` trong Visual Studio và bổ sung các tệp còn thiếu theo phần trên.
+Mở `QuanLyThuVien.sln` trong Visual Studio.
 
 ### 2. Khởi tạo cơ sở dữ liệu
 
@@ -119,6 +123,8 @@ HSK/
 ├── QuanLyThuVien.csproj       # Cấu hình dự án và các thư viện tham chiếu
 ├── Program.cs                # Điểm khởi động ứng dụng
 ├── App.config                # Cấu hình runtime và kết nối SQL Server
+├── Properties/               # Thông tin assembly, tài nguyên và thiết lập ứng dụng
+├── Resources/                # Ảnh logo và biểu tượng đã khôi phục từ form
 ├── Library.cs                # Hàm dùng chung để truy vấn và nạp dữ liệu
 ├── FormLogin.cs              # Đăng nhập
 ├── FormIndex.cs              # Giao diện chính dành cho nhân viên
